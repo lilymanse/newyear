@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 새해 선물 인형 뽑기 🎁</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jua: ['"Jua"', 'sans-serif'],
+            sans: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF7',
+            creamDark: '#FFF4E0',
+            mint: '#D8F5EE',
+            mintDark: '#86DCC9',
+            skySoft: '#E0F4FF',
+            skyMid: '#9DD9F3',
+            pinkSoft: '#FFE3EC',
+            pinkMid: '#FFB5CC',
+            pinkDeep: '#FF85AC',
+            goldWarm: '#F7C948',
+            goldDeep: '#D99B26',
+            choco: '#4A3B32',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #E8F8FF 0%, #FFEAF1 50%, #E2F8F3 100%);
+      color: #4A3B32;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-jua {
+      font-family: 'Jua', sans-serif;
+    }
+
+    /* 아케이드 기계 스타일 */
+    .arcade-cabinet {
+      background: linear-gradient(180deg, #FFB5CC 0%, #FFD1E0 15%, #FFF6E8 15%, #FFFDF7 100%);
+      box-shadow: 0 20px 40px -10px rgba(255, 133, 172, 0.35), 0 0 0 6px #FFFFFF, 0 0 0 10px #FFE3EC;
+    }
+
+    .glass-window {
+      background: linear-gradient(180deg, #E8FBF6 0%, #F7FFFD 65%, #FFF6E5 100%);
+      box-shadow: inset 0 8px 24px rgba(134, 220, 201, 0.25), inset 0 -10px 20px rgba(247, 201, 72, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 유리창 반사광 효과 */
+    .glass-reflection {
+      background: linear-gradient(115deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.1) 30%, rgba(255,255,255,0) 50%);
+      pointer-events: none;
+    }
+
+    /* 반짝이는 전구 애니메이션 */
+    @keyframes bulbBlink {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px #F7C948; }
+      50% { opacity: 0.5; transform: scale(0.85); box-shadow: 0 0 3px #F7C948; }
+    }
+    .marquee-bulb {
+      animation: bulbBlink 1.6s infinite ease-in-out;
+    }
+    .marquee-bulb:nth-child(even) {
+      animation-delay: 0.8s;
+    }
+
+    /* 3D 아케이드 버튼 */
+    .arcade-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .arcade-btn:active:not(:disabled),
+    .arcade-btn.is-pressed:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-move {
+      background: linear-gradient(180deg, #A7EAD9 0%, #73D6BE 100%);
+      box-shadow: 0 6px 0 #4CB39B, 0 10px 15px rgba(76, 179, 155, 0.25);
+    }
+    .btn-move:active:not(:disabled),
+    .btn-move.is-pressed:not(:disabled) {
+      box-shadow: 0 2px 0 #4CB39B, 0 4px 8px rgba(76, 179, 155, 0.25);
+    }
+
+    .btn-grab {
+      background: linear-gradient(180deg, #FF99B8 0%, #FF6B99 100%);
+      box-shadow: 0 7px 0 #D94876, 0 12px 20px rgba(217, 72, 118, 0.3);
+    }
+    .btn-grab:active:not(:disabled),
+    .btn-grab.is-pressed:not(:disabled) {
+      box-shadow: 0 2px 0 #D94876, 0 5px 10px rgba(217, 72, 118, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #FF99B8 0%, #FF78A3 100%);
+      box-shadow: 0 5px 0 #E05280;
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #E05280;
+    }
+
+    /* 캡슐 둥실거림 / 등장 애니메이션 */
+    @keyframes popIn {
+      0% { transform: scale(0.3) translateY(20px); opacity: 0; }
+      75% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .capsule-item {
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* 크레인 집게 팔 회전 */
+    .claw-arm-left {
+      transform-origin: 24px 10px;
+      transition: transform 0.25s ease;
+    }
+    .claw-arm-right {
+      transform-origin: 36px 10px;
+      transition: transform 0.25s ease;
+    }
+    .claw-open .claw-arm-left { transform: rotate(22deg); }
+    .claw-open .claw-arm-right { transform: rotate(-22deg); }
+    .claw-closed .claw-arm-left { transform: rotate(-10deg); }
+    .claw-closed .claw-arm-right { transform: rotate(10deg); }
+
+    /* 모달 등장 */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF6E5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: #FFB5CC; border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pinkSoft selection:text-choco">
+
+  <!-- 컨페티 캔버스 (당첨 시 폭죽 효과) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- 메인 앱 래퍼 -->
+  <div id="app" class="max-w-3xl mx-auto px-4 py-6 sm:py-8 min-h-screen flex flex-col">
+
+    <!-- 로딩 오버레이 -->
+    <div id="loading-view" class="flex-1 flex flex-col items-center justify-center py-20">
+      <div class="w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center mb-4 animate-bounce border-4 border-pinkSoft">
+        <span class="text-3xl">🎁</span>
+      </div>
+      <p class="font-jua text-xl text-choco">2027 선물 기계를 준비하고 있어요...</p>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: 설정 및 뽑기 생성 화면 (기본 메인 화면)
+    ========================================================== -->
+    <main id="setup-view" class="hidden flex-1 flex flex-col gap-6">
+      <!-- 상단 타이틀 배너 -->
+      <header class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-1.5 rounded-full shadow-sm border border-skyMid/60 text-sm font-bold text-sky-600">
+          <span>🌅</span> 2027 새해 맞이 실시간 이벤트
+        </div>
+        <h1 class="font-jua text-3xl sm:text-4xl text-choco tracking-wide">
+          새해 선물 <span class="text-pinkDeep">인형 뽑기</span>
+        </h1>
+        <p class="text-sm sm:text-base text-choco/75">
+          선물을 담아 공유하거나 방 코드로 입장하세요! 한 번 뽑힌 선물은 실시간으로 사라져요.
+        </p>
+      </header>
+
+      <!-- 홈 모드 전환 탭 (새 뽑기 만들기 / 방 코드로 입장하기) -->
+      <div id="home-mode-tabs" class="grid grid-cols-2 gap-2 bg-white/80 p-1.5 rounded-2xl shadow-sm border-2 border-skySoft max-w-md mx-auto w-full">
+        <button
+          id="tab-create-btn"
+          type="button"
+          class="py-2.5 rounded-xl font-jua text-base sm:text-lg transition bg-pinkDeep text-white shadow-sm"
+        >
+          🎀 새 뽑기 만들기
+        </button>
+        <button
+          id="tab-join-btn"
+          type="button"
+          class="py-2.5 rounded-xl font-jua text-base sm:text-lg transition text-choco/70 hover:bg-skySoft/60"
+        >
+          🔑 방 코드로 입장
+        </button>
+      </div>
+
+      <!-- 방 코드로 입장하기 카드 -->
+      <section id="join-room-card" class="hidden bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-skyMid/70 space-y-5 max-w-md mx-auto w-full text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-skySoft flex items-center justify-center text-3xl shadow-inner">
+          🕹️
+        </div>
+        <div class="space-y-1">
+          <h2 class="font-jua text-2xl text-choco">방 코드로 바로 입장하기</h2>
+          <p class="text-sm text-choco/65">공유받은 6자리 방 코드를 입력하면 바로 뽑기에 참여할 수 있어요.</p>
+        </div>
+        <div class="space-y-3">
+          <input
+            id="join-code-input"
+            type="text"
+            maxlength="8"
+            placeholder="예: A7K9M2"
+            class="w-full px-4 py-3.5 rounded-2xl bg-skySoft/40 border-2 border-skyMid/60 focus:border-pinkMid focus:outline-none text-center font-jua text-2xl tracking-[0.25em] uppercase text-choco transition"
+          />
+          <button
+            id="join-room-submit-btn"
+            type="button"
+            class="arcade-btn btn-primary w-full py-3.5 rounded-2xl text-white font-jua text-xl flex items-center justify-center gap-2"
+          >
+            <span>🚀</span> 뽑기방 입장하기
+          </button>
+        </div>
+      </section>
+
+      <!-- 뽑기 생성 폼 카드 -->
+      <section id="create-form-card" class="bg-white/95 backdrop-blur rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-pinkSoft space-y-6">
+        <!-- 1. 방 제목 입력 -->
+        <div class="space-y-2">
+          <label for="room-title-input" class="block font-jua text-lg text-choco flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-goldWarm/30 text-goldDeep inline-flex items-center justify-center text-sm">1</span>
+            뽑기방 제목
+          </label>
+          <input
+            id="room-title-input"
+            type="text"
+            value="2027 새해 선물 뽑기 🎁"
+            maxlength="40"
+            placeholder="예: 2027 새해 선물 뽑기 🎁"
+            class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-creamDark focus:border-pinkMid focus:outline-none text-base font-medium transition"
+          />
+        </div>
+
+        <!-- 2. 선물 목록 입력 -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="font-jua text-lg text-choco flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-mint text-teal-700 inline-flex items-center justify-center text-sm">2</span>
+              선물 목록 넣기
+              <span id="gift-count-badge" class="ml-1 px-2.5 py-0.5 rounded-full bg-pinkSoft text-pinkDeep text-sm font-sans font-bold">0개</span>
+            </label>
+            <button id="load-sample-btn" type="button" class="text-xs sm:text-sm font-bold text-teal-600 bg-mint/70 hover:bg-mint px-3 py-1.5 rounded-full transition">
+              ✨ 예시 선물 채우기
+            </button>
+          </div>
+
+          <!-- 개별 추가 입력 -->
+          <div class="flex gap-2">
+            <input
+              id="single-gift-input"
+              type="text"
+              maxlength="40"
+              placeholder="선물 이름을 입력하고 추가를 누르세요 (예: 치킨 기프티콘 🍗)"
+              class="flex-1 px-4 py-2.5 rounded-2xl bg-cream border-2 border-creamDark focus:border-mintDark focus:outline-none text-sm sm:text-base transition"
+            />
+            <button
+              id="add-single-gift-btn"
+              type="button"
+              class="px-4 sm:px-5 py-2.5 rounded-2xl bg-mintDark hover:bg-teal-400 text-white font-jua text-base shadow-sm transition shrink-0"
+            >
+              + 추가
+            </button>
+          </div>
+
+          <!-- 여러 개 한꺼번에 입력 (복사/붙여넣기) -->
+          <div class="bg-cream/80 rounded-2xl p-3.5 border-2 border-dashed border-goldWarm/60 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold text-choco/80">📋 여러 선물을 한 줄에 하나씩 붙여넣기</span>
+              <button
+                id="add-bulk-gifts-btn"
+                type="button"
+                class="text-xs font-bold bg-goldWarm/30 hover:bg-goldWarm/50 text-choco px-3 py-1 rounded-full transition"
+              >
+                목록에 일괄 추가
+              </button>
+            </div>
+            <textarea
+              id="bulk-gift-textarea"
+              rows="4"
+              placeholder="스타벅스 아메리카노 ☕&#10;치킨 기프티콘 🍗&#10;2027 행운의 복주머니 🧧&#10;편의점 5천원권 🏪&#10;소원 들어주기 쿠폰 ✨"
+              class="w-full p-3 rounded-xl bg-white border border-creamDark focus:border-goldWarm focus:outline-none text-sm resize-y"
+            ></textarea>
+          </div>
+
+          <!-- 추가된 선물 칩 리스트 -->
+          <div id="setup-gift-list-wrap" class="space-y-2">
+            <div class="flex items-center justify-between text-xs text-choco/60 px-1">
+              <span>기계 안에 들어갈 선물들</span>
+              <button id="clear-all-gifts-btn" type="button" class="text-pinkDeep hover:underline hidden">전체 삭제</button>
+            </div>
+            <div id="setup-gift-list" class="flex flex-wrap gap-2 min-h-[56px] p-3 rounded-2xl bg-cream border border-creamDark items-center">
+              <p class="text-sm text-choco/45 w-full text-center py-2">아직 추가된 선물이 없어요. 위에서 선물을 추가해 보세요!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 생성하기 버튼 -->
+        <button
+          id="create-room-btn"
+          type="button"
+          class="arcade-btn btn-primary w-full py-4 rounded-2xl text-white font-jua text-xl sm:text-2xl tracking-wide flex items-center justify-center gap-2 disabled:opacity-50"
+        >
+          <span>🎀</span> 뽑기 생성하기
+        </button>
+      </section>
+
+      <!-- 생성 완료 & 생성자 실시간 현황판 (생성 후 표시) -->
+      <section id="created-dashboard" class="hidden space-y-5">
+        <!-- 공유 카드 -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-7 shadow-xl border-4 border-mint text-center space-y-5">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-mint text-3xl shadow-inner">🎉</div>
+          <div>
+            <h2 class="font-jua text-2xl sm:text-3xl text-choco">선물 뽑기방이 열렸어요!</h2>
+            <p class="text-sm text-choco/70 mt-1">방 코드나 링크를 공유해 친구들과 함께 뽑기를 즐겨보세요.</p>
+          </div>
+
+          <!-- 방 코드 표시 & 복사 박스 -->
+          <div class="bg-skySoft/60 rounded-2xl p-3.5 border-2 border-skyMid/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-center sm:text-left">
+              <span class="text-xs font-bold text-sky-700 block">🔑 6자리 입장 방 코드</span>
+              <span id="dash-room-code" class="font-jua text-2xl sm:text-3xl tracking-[0.2em] text-choco">------</span>
+            </div>
+            <button
+              id="copy-code-btn"
+              type="button"
+              class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-skySoft text-sky-700 border border-skyMid font-jua text-base shadow-xs transition"
+            >
+              📋 코드 복사
+            </button>
+          </div>
+
+          <!-- 링크 복사 박스 -->
+          <div class="space-y-2 text-left">
+            <div class="flex flex-col sm:flex-row gap-2 bg-cream p-2.5 rounded-2xl border-2 border-creamDark">
+              <input
+                id="share-link-input"
+                type="text"
+                readonly
+                class="flex-1 bg-transparent px-3 py-2 text-sm text-choco font-medium focus:outline-none truncate"
+              />
+              <button
+                id="copy-link-btn"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-goldWarm hover:bg-amber-400 text-choco font-jua text-base shadow-sm transition shrink-0 flex items-center justify-center gap-1.5"
+              >
+                <span>🔗</span> 링크 복사
+              </button>
+            </div>
+
+            <!-- 미리보기 환경 안내 문구 (임시 미리보기 환경일 때만 자동 표시) -->
+            <div id="preview-env-notice" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-amber-900 flex items-start gap-2 leading-relaxed">
+              <span class="text-base shrink-0">💡</span>
+              <span>미리보기 화면에서는 복사한 링크가 새 탭에서 열리지 않아요. 아래 <strong>[🎮 뽑기 화면 바로 테스트하기]</strong>를 이용하거나, GitHub Pages 등에 올린 뒤 링크를 공유해 주세요!</span>
+            </div>
+
+            <!-- 서버 쓰기 제한 시 체험 모드 안내 배너 -->
+            <div id="local-mode-notice" class="hidden bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-rose-900 flex items-start gap-2 leading-relaxed">
+              <span class="text-base shrink-0">ℹ️</span>
+              <span id="local-mode-notice-text">현재 공유/미리보기 환경에서는 실시간 서버 저장이 제한되어 <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. 여러 기기에서 실시간으로 함께 뽑으려면 무료 호스팅(Netlify 등)에 배포해 주세요!</span>
+            </div>
+          </div>
+
+          <!-- 액션 버튼들 -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button
+              id="go-play-btn"
+              type="button"
+              class="arcade-btn btn-primary flex-1 py-4 rounded-2xl text-white font-jua text-lg sm:text-xl flex items-center justify-center gap-2"
+            >
+              <span>🎮</span> 뽑기 화면 바로 테스트하기
+            </button>
+            <button
+              id="create-another-btn"
+              type="button"
+              class="px-5 py-3.5 rounded-2xl bg-creamDark hover:bg-amber-100 text-choco font-jua text-base transition"
+            >
+              + 새 뽑기 만들기
+            </button>
+          </div>
+        </div>
+
+        <!-- 생성자용 실시간 현황판 -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-lg border-4 border-pinkSoft space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-creamDark pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <h3 class="font-jua text-xl text-choco">실시간 현황판</h3>
+            </div>
+            <div class="flex items-center gap-2 text-sm font-bold">
+              <span id="dash-remaining-badge" class="px-3 py-1 rounded-full bg-mint text-teal-800">남은 선물 0개</span>
+              <span id="dash-claimed-badge" class="px-3 py-1 rounded-full bg-pinkSoft text-pinkDeep">뽑힘 0개</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 뽑힌 선물 내역 -->
+            <div class="bg-cream/70 rounded-2xl p-4 border border-creamDark">
+              <h4 class="font-jua text-base text-pinkDeep mb-2.5 flex items-center gap-1.5">
+                <span>🏆</span> 뽑힌 선물 내역
+              </h4>
+              <ul id="dash-claimed-list" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-sm">
+                <li class="text-choco/45 text-center py-4">아직 뽑힌 선물이 없어요.</li>
+              </ul>
+            </div>
+
+            <!-- 남은 선물 목록 -->
+            <div class="bg-cream/70 rounded-2xl p-4 border border-creamDark">
+              <h4 class="font-jua text-base text-teal-700 mb-2.5 flex items-center gap-1.5">
+                <span>🎁</span> 기계에 남은 선물
+              </h4>
+              <ul id="dash-remaining-list" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-sm">
+                <li class="text-choco/45 text-center py-4">남은 선물이 없어요.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: 인형 뽑기 플레이 화면 (?room=ID)
+    ========================================================== -->
+    <main id="play-view" class="hidden flex-1 flex flex-col gap-4">
+      <!-- 상단 헤더 바 -->
+      <header class="flex items-center justify-between gap-2 bg-white/90 backdrop-blur px-4 py-3 rounded-2xl shadow-sm border-2 border-pinkSoft">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-2xl shrink-0">🎀</span>
+          <h1 id="play-room-title" class="font-jua text-lg sm:text-2xl text-choco truncate">2027 새해 선물 뽑기</h1>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- 관리자 테스트 모드일 때만 표시되는 복귀 버튼 -->
+          <button
+            id="return-admin-btn"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-xl bg-skySoft hover:bg-skyMid/60 text-sky-900 border border-skyMid font-jua text-xs sm:text-sm transition flex items-center gap-1"
+          >
+            <span>⚙️</span><span>관리자 화면으로 돌아가기</span>
+          </button>
+          <button
+            id="play-copy-link-btn"
+            type="button"
+            title="링크 복사"
+            class="px-3 py-1.5 rounded-xl bg-creamDark hover:bg-amber-100 text-choco font-bold text-xs sm:text-sm transition flex items-center gap-1"
+          >
+            <span>🔗</span><span class="hidden sm:inline">공유</span>
+          </button>
+          <button
+            id="back-to-setup-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-mint hover:bg-mintDark/60 text-teal-900 font-jua text-xs sm:text-sm transition"
+          >
+            홈으로
+          </button>
+        </div>
+      </header>
+
+      <!-- 참여자 닉네임 & 남은 선물 상태 바 -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 bg-white/85 px-4 py-3 rounded-2xl shadow-sm border border-creamDark">
+        <div class="flex items-center gap-2 flex-1">
+          <label for="player-nickname-input" class="text-xs sm:text-sm font-bold text-choco/80 shrink-0">👤 닉네임</label>
+          <input
+            id="player-nickname-input"
+            type="text"
+            maxlength="16"
+            placeholder="이름 입력 (비우면 익명)"
+            class="flex-1 sm:max-w-[200px] px-3 py-1.5 rounded-xl bg-cream border border-creamDark focus:border-pinkMid focus:outline-none text-sm"
+          />
+        </div>
+        <div class="flex items-center justify-between sm:justify-end gap-2">
+          <span class="text-xs text-choco/60">실시간 동기화 중</span>
+          <div id="play-remaining-pill" class="px-3.5 py-1 rounded-full bg-pinkSoft text-pinkDeep font-jua text-sm sm:text-base shadow-inner">
+            남은 선물: 0 / 0
+          </div>
+        </div>
+      </div>
+
+      <!-- 오락실 인형 뽑기 기계 본체 -->
+      <section class="arcade-cabinet rounded-[2rem] p-3 sm:p-5 flex flex-col gap-3 sm:gap-4 mx-auto w-full max-w-xl">
+        <!-- 기계 상단 마퀴 (전구 장식) -->
+        <div class="flex items-center justify-between px-3 py-1.5 bg-pinkDeep/90 rounded-2xl text-white shadow-inner border-2 border-white/60">
+          <div class="flex gap-1.5">
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-goldWarm inline-block"></span>
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-cream inline-block"></span>
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-goldWarm inline-block"></span>
+          </div>
+          <span class="font-jua text-sm sm:text-base tracking-widest text-cream drop-shadow">★ 2027 LUCKY CLAW ★</span>
+          <div class="flex gap-1.5">
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-goldWarm inline-block"></span>
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-cream inline-block"></span>
+            <span class="marquee-bulb w-2.5 h-2.5 rounded-full bg-goldWarm inline-block"></span>
+          </div>
+        </div>
+
+        <!-- 유리창 (인형 뽑기 스테이지) -->
+        <div id="claw-stage" class="glass-window rounded-3xl border-4 border-white h-[330px] sm:h-[380px] w-full select-none">
+          <!-- 상단 레일 -->
+          <div class="absolute top-2 left-3 right-3 h-2.5 bg-gradient-to-b from-amber-200 to-goldWarm rounded-full shadow-sm z-10"></div>
+
+          <!-- 크레인 어셈블리 (좌우 이동) -->
+          <div id="crane-carriage" class="absolute top-1 z-20 -translate-x-1/2" style="left: 50%;">
+            <!-- 레일 위 캐리지 블록 -->
+            <div class="w-12 h-5 bg-pinkDeep rounded-lg mx-auto border-2 border-white shadow flex items-center justify-center">
+              <div class="w-4 h-1.5 bg-goldWarm rounded-full"></div>
+            </div>
+            <!-- 와이어 줄 (높이 조절로 상하 이동) -->
+            <div id="crane-cable" class="w-1.5 bg-gradient-to-r from-amber-300 via-yellow-100 to-amber-300 mx-auto shadow-sm" style="height: 28px;"></div>
+            <!-- 집게 헤드 & 팔 SVG -->
+            <div id="claw-head" class="claw-open relative w-[60px] h-[52px] mx-auto -mt-1">
+              <svg viewBox="0 0 60 52" class="w-full h-full drop-shadow">
+                <!-- 집게 몸통 -->
+                <rect x="20" y="0" width="20" height="14" rx="6" fill="#FF85AC" stroke="#FFFFFF" stroke-width="2"/>
+                <circle cx="30" cy="7" r="3" fill="#F7C948"/>
+                <!-- 왼쪽 집게 팔 -->
+                <path class="claw-arm-left" d="M24 12 L10 28 L18 46" fill="none" stroke="#86DCC9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- 오른쪽 집게 팔 -->
+                <path class="claw-arm-right" d="M36 12 L50 28 L42 46" fill="none" stroke="#86DCC9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <!-- 집게에 잡힌 캡슐이 임시로 붙는 자리 -->
+              <div id="grabbed-capsule-slot" class="absolute top-[28px] left-1/2 -translate-x-1/2 pointer-events-none"></div>
+            </div>
+          </div>
+
+          <!-- 배출구 (왼쪽 하단) -->
+          <div class="absolute bottom-0 left-0 w-[23%] h-[82px] bg-gradient-to-b from-pinkSoft/90 to-pinkMid/90 border-t-4 border-r-4 border-white rounded-tr-2xl z-10 flex flex-col items-center justify-center p-1 shadow-inner">
+            <div class="w-full h-9 bg-choco/80 rounded-xl border-2 border-white/60 flex items-center justify-center shadow-inner">
+              <span class="font-jua text-[11px] sm:text-xs text-goldWarm tracking-wider">선물 출구</span>
+            </div>
+            <span class="text-[10px] font-bold text-choco/70 mt-1">▼ OUT ▼</span>
+          </div>
+
+          <!-- 선물 바닥 받침대 -->
+          <div class="absolute bottom-0 left-[23%] right-0 h-5 bg-gradient-to-r from-creamDark via-amber-100 to-creamDark border-t-2 border-white/80 z-0"></div>
+
+          <!-- 캡슐들이 쌓이는 레이어 -->
+          <div id="capsules-layer" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+          <!-- 모든 선물 소진 시 오버레이 -->
+          <div id="sold-out-overlay" class="hidden absolute inset-0 bg-white/85 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center">
+            <div class="text-5xl mb-3 animate-bounce">🌅</div>
+            <h3 class="font-jua text-2xl sm:text-3xl text-choco">모든 선물이 뽑혔어요!</h3>
+            <p class="font-jua text-lg text-pinkDeep mt-1">새해 복 많이 받으세요 🧧</p>
+            <p class="text-xs sm:text-sm text-choco/65 mt-3">상단의 '새 뽑기 만들기'로 새로운 뽑기를 열 수 있어요.</p>
+          </div>
+
+          <!-- 유리창 반사광 -->
+          <div class="glass-reflection absolute inset-0 z-20 rounded-3xl"></div>
+        </div>
+
+        <!-- 하단 조작부 (조이스틱 버튼 & 뽑기 버튼) -->
+        <div class="bg-creamDark/80 rounded-2xl p-3.5 sm:p-4 border-2 border-white shadow-inner flex items-center justify-between gap-3">
+          <!-- 좌/우 이동 버튼 -->
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <button
+              id="btn-left"
+              type="button"
+              aria-label="왼쪽으로 이동"
+              class="arcade-btn btn-move w-14 h-14 sm:w-16 sm:h-16 rounded-2xl text-white font-jua text-2xl flex items-center justify-center border-2 border-white/70"
+            >
+              ◀
+            </button>
+            <button
+              id="btn-right"
+              type="button"
+              aria-label="오른쪽으로 이동"
+              class="arcade-btn btn-move w-14 h-14 sm:w-16 sm:h-16 rounded-2xl text-white font-jua text-2xl flex items-center justify-center border-2 border-white/70"
+            >
+              ▶
+            </button>
+          </div>
+
+          <!-- 뽑기! 버튼 -->
+          <button
+            id="btn-grab"
+            type="button"
+            class="arcade-btn btn-grab flex-1 max-w-[200px] h-14 sm:h-16 rounded-full text-white font-jua text-xl sm:text-2xl tracking-wider flex items-center justify-center gap-2 border-2 border-white/80 disabled:opacity-50"
+          >
+            <span>✨</span> 뽑기!
+          </button>
+        </div>
+
+        <p class="text-center text-[11px] sm:text-xs text-choco/55 pb-1">
+          💡 PC에서는 키보드 <kbd class="px-1.5 py-0.5 bg-white rounded border text-choco">◀</kbd> <kbd class="px-1.5 py-0.5 bg-white rounded border text-choco">▶</kbd> 이동 및 <kbd class="px-1.5 py-0.5 bg-white rounded border text-choco">Space</kbd> 뽑기가 가능해요!
+        </p>
+      </section>
+
+      <!-- 최근 뽑힌 선물 피드 (실시간) -->
+      <section class="bg-white/85 rounded-2xl p-4 shadow-sm border border-creamDark max-w-xl mx-auto w-full">
+        <h3 class="font-jua text-base text-choco mb-2 flex items-center gap-1.5">
+          <span>🎊</span> 최근 당첨 소식
+        </h3>
+        <ul id="play-recent-list" class="space-y-1.5 max-h-36 overflow-y-auto text-xs sm:text-sm">
+          <li class="text-choco/45 text-center py-2">첫 번째 행운의 주인공이 되어보세요!</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 방을 찾을 수 없을 때 화면 -->
+    <section id="not-found-view" class="hidden flex-1 flex flex-col items-center justify-center text-center py-16 space-y-4">
+      <div class="text-6xl">🧐</div>
+      <h2 class="font-jua text-2xl sm:text-3xl text-choco">뽑기방을 찾을 수 없어요</h2>
+      <p class="text-sm text-choco/70">링크가 잘못되었거나 삭제된 방일 수 있어요.</p>
+      <button id="not-found-home-btn" type="button" class="arcade-btn btn-primary px-6 py-3 rounded-2xl text-white font-jua text-lg">
+        새 뽑기 만들기
+      </button>
+    </section>
+
+  </div>
+
+  <!-- 당첨 축하 모달 -->
+  <div id="win-modal" class="hidden fixed inset-0 z-50 bg-choco/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-[2rem] p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border-4 border-goldWarm relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-mintDark via-goldWarm to-pinkDeep"></div>
+      <div class="w-20 h-20 mx-auto rounded-full bg-creamDark flex items-center justify-center text-5xl shadow-inner mb-4 mt-2">
+        🎁
+      </div>
+      <p id="win-modal-winner" class="text-sm font-bold text-pinkDeep mb-1">익명님의 2027 새해 선물!</p>
+      <h2 class="font-jua text-2xl text-choco mb-3">축하합니다! 당첨! 🎉</h2>
+      <div class="bg-cream rounded-2xl p-4 border-2 border-dashed border-goldWarm mb-6">
+        <p id="win-modal-gift-name" class="font-jua text-2xl sm:text-3xl text-choco break-keep"></p>
+      </div>
+      <button
+        id="close-win-modal-btn"
+        type="button"
+        class="arcade-btn btn-primary w-full py-3.5 rounded-2xl text-white font-jua text-xl"
+      >
+        야호! 선물 받기 ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase 및 앱 로직 -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. Firebase 초기화 및 인증 설정
+    // =========================================================================
+    // [단독 배포용 안내]
+    // GitHub Pages, Netlify 등에 이 HTML 파일을 직접 배포할 때는
+    // 아래 customFirebaseConfig의 null을 지우고 본인의 Firebase 웹 앱 설정 객체를 붙여넣으세요.
+    const customFirebaseConfig = null;
+    /*
+    const customFirebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    */
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'new-year-claw-2027';
+    const firebaseConfig = customFirebaseConfig
+      || (typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null);
+
+    let app = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeRoom = null;
+    const localRooms = new Map(); // 서버 쓰기가 제한된 공유/미리보기 환경용 인메모리 저장소
+
+    // 캡슐 파스텔 디자인 팔레트
+    const CAPSULE_STYLES = [
+      { top: 'from-pink-300 to-pink-400', bottom: 'bg-white', icon: '🎁', ring: 'border-pink-200' },
+      { top: 'from-teal-200 to-emerald-300', bottom: 'bg-cream', icon: '🧧', ring: 'border-teal-200' },
+      { top: 'from-amber-200 to-yellow-300', bottom: 'bg-white', icon: '✨', ring: 'border-amber-200' },
+      { top: 'from-sky-200 to-sky-300', bottom: 'bg-cream', icon: '🎀', ring: 'border-sky-200' },
+      { top: 'from-violet-200 to-purple-300', bottom: 'bg-white', icon: '🍀', ring: 'border-purple-200' },
+      { top: 'from-rose-200 to-orange-200', bottom: 'bg-cream', icon: '🎊', ring: 'border-rose-200' },
+    ];
+
+    const SAMPLE_GIFTS = [
+      '스타벅스 아메리카노 ☕',
+      '치킨 기프티콘 🍗',
+      '2027 행운의 복주머니 🧧',
+      '편의점 5천원 상품권 🏪',
+      '배달의민족 1만원권 🛵',
+      '소원 들어주기 쿠폰 ✨',
+      '달콤한 케이크 조각 🍰',
+      '새해 덕담 + 응원 💌',
+    ];
+
+    // 앱 전역 상태
+    const state = {
+      setupGifts: [],          // 설정 화면에서 추가한 선물 문자열 배열
+      currentRoomId: null,     // 현재 보고 있는 방 ID
+      roomData: null,          // Firestore 또는 인메모리에서 받아온 방 데이터
+      isAdminPreview: false,   // 관리자 화면에서 테스트하기 버튼으로 진입했는지 여부
+      isLocalMode: false,      // 서버 제한 시 인메모리 체험 모드 여부
+      craneX: 55,              // 크레인 가로 위치 (14 ~ 88 %)
+      moveDir: 0,              // -1: 왼쪽, 0: 정지, 1: 오른쪽
+      isGrabbing: false,       // 뽑기 애니메이션 진행 중 여부
+    };
+
+    // =========================================================================
+    // 2. DOM 요소 참조
+    // =========================================================================
+    const els = {
+      // 메인 뷰
+      loadingView: document.getElementById('loading-view'),
+      setupView: document.getElementById('setup-view'),
+      playView: document.getElementById('play-view'),
+      notFoundView: document.getElementById('not-found-view'),
+
+      // 홈 모드 전환 & 방 코드 입장
+      homeModeTabs: document.getElementById('home-mode-tabs'),
+      tabCreateBtn: document.getElementById('tab-create-btn'),
+      tabJoinBtn: document.getElementById('tab-join-btn'),
+      joinRoomCard: document.getElementById('join-room-card'),
+      joinCodeInput: document.getElementById('join-code-input'),
+      joinRoomSubmitBtn: document.getElementById('join-room-submit-btn'),
+
+      // 설정(생성) 폼
+      createFormCard: document.getElementById('create-form-card'),
+      roomTitleInput: document.getElementById('room-title-input'),
+      giftCountBadge: document.getElementById('gift-count-badge'),
+      loadSampleBtn: document.getElementById('load-sample-btn'),
+      singleGiftInput: document.getElementById('single-gift-input'),
+      addSingleGiftBtn: document.getElementById('add-single-gift-btn'),
+      addBulkGiftsBtn: document.getElementById('add-bulk-gifts-btn'),
+      bulkGiftTextarea: document.getElementById('bulk-gift-textarea'),
+      clearAllGiftsBtn: document.getElementById('clear-all-gifts-btn'),
+      setupGiftList: document.getElementById('setup-gift-list'),
+      createRoomBtn: document.getElementById('create-room-btn'),
+
+      // 생성 완료 대시보드
+      createdDashboard: document.getElementById('created-dashboard'),
+      dashRoomCode: document.getElementById('dash-room-code'),
+      copyCodeBtn: document.getElementById('copy-code-btn'),
+      shareLinkInput: document.getElementById('share-link-input'),
+      copyLinkBtn: document.getElementById('copy-link-btn'),
+      previewEnvNotice: document.getElementById('preview-env-notice'),
+      localModeNotice: document.getElementById('local-mode-notice'),
+      localModeNoticeText: document.getElementById('local-mode-notice-text'),
+      goPlayBtn: document.getElementById('go-play-btn'),
+      createAnotherBtn: document.getElementById('create-another-btn'),
+      dashRemainingBadge: document.getElementById('dash-remaining-badge'),
+      dashClaimedBadge: document.getElementById('dash-claimed-badge'),
+      dashClaimedList: document.getElementById('dash-claimed-list'),
+      dashRemainingList: document.getElementById('dash-remaining-list'),
+
+      // 인형 뽑기 플레이 화면
+      playRoomTitle: document.getElementById('play-room-title'),
+      returnAdminBtn: document.getElementById('return-admin-btn'),
+      playCopyLinkBtn: document.getElementById('play-copy-link-btn'),
+      backToSetupBtn: document.getElementById('back-to-setup-btn'),
+      playerNicknameInput: document.getElementById('player-nickname-input'),
+      playRemainingPill: document.getElementById('play-remaining-pill'),
+      clawStage: document.getElementById('claw-stage'),
+      craneCarriage: document.getElementById('crane-carriage'),
+      craneCable: document.getElementById('crane-cable'),
+      clawHead: document.getElementById('claw-head'),
+      grabbedCapsuleSlot: document.getElementById('grabbed-capsule-slot'),
+      capsulesLayer: document.getElementById('capsules-layer'),
+      soldOutOverlay: document.getElementById('sold-out-overlay'),
+      btnLeft: document.getElementById('btn-left'),
+      btnRight: document.getElementById('btn-right'),
+      btnGrab: document.getElementById('btn-grab'),
+      playRecentList: document.getElementById('play-recent-list'),
+
+      // 기타 화면 & 모달
+      notFoundHomeBtn: document.getElementById('not-found-home-btn'),
+      winModal: document.getElementById('win-modal'),
+      winModalWinner: document.getElementById('win-modal-winner'),
+      winModalGiftName: document.getElementById('win-modal-gift-name'),
+      closeWinModalBtn: document.getElementById('close-win-modal-btn'),
+      toastContainer: document.getElementById('toast-container'),
+      confettiCanvas: document.getElementById('confetti-canvas'),
+    };
+
+    // =========================================================================
+    // 3. 유틸리티 함수
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const colors = {
+        success: 'bg-emerald-500 text-white',
+        error: 'bg-rose-500 text-white',
+        info: 'bg-choco text-cream',
+      };
+      const toast = document.createElement('div');
+      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl font-bold text-sm text-center transition-all duration-300 transform translate-y-[-10px] opacity-0`;
+      toast.textContent = message;
+      els.toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-[-10px]', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-10px]');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function generateRoomId() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let id = '';
+      for (let i = 0; i < 6; i++) {
+        id += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return id;
+    }
+
+    function getRoomDocRef(roomId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'claw_rooms', roomId);
+    }
+
+    function isPreviewEnvironment() {
+      const href = window.location.href || '';
+      const protocol = window.location.protocol || '';
+      return (
+        protocol === 'blob:' ||
+        protocol === 'file:' ||
+        protocol === 'about:' ||
+        href.startsWith('about:srcdoc') ||
+        href.includes('usercontent.goog')
+      );
+    }
+
+    function getShareUrl(roomId) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('room', roomId);
+        url.hash = '';
+        return url.toString();
+      } catch {
+        const base = window.location.href.split('?')[0].split('#')[0];
+        return `${base}?room=${encodeURIComponent(roomId)}`;
+      }
+    }
+
+    function getRoomIdFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = params.get('room');
+        if (fromQuery) return fromQuery.trim().toUpperCase();
+
+        const hash = window.location.hash || '';
+        const match = hash.match(/room=([A-Za-z0-9_-]+)/i);
+        if (match && match[1]) return match[1].trim().toUpperCase();
+      } catch {
+        // ignore URL parse error
+      }
+      return null;
+    }
+
+    async function copyTextToClipboard(text, successMsg = '복사되었어요! 📋') {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg, 'success');
+          return;
+        }
+      } catch {
+        // fallback below
+      }
+
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        tempInput.remove();
+        showToast(successMsg, 'success');
+      } catch {
+        showToast('복사에 실패했어요. 직접 선택해서 복사해 주세요.', 'error');
+      }
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function showView(viewName) {
+      els.loadingView.classList.add('hidden');
+      els.setupView.classList.add('hidden');
+      els.playView.classList.add('hidden');
+      els.notFoundView.classList.add('hidden');
+
+      if (viewName === 'loading') els.loadingView.classList.remove('hidden');
+      else if (viewName === 'setup') els.setupView.classList.remove('hidden');
+      else if (viewName === 'play') els.playView.classList.remove('hidden');
+      else if (viewName === 'not-found') els.notFoundView.classList.remove('hidden');
+    }
+
+    function switchHomeTab(tab) {
+      if (tab === 'join') {
+        els.tabJoinBtn.classList.add('bg-pinkDeep', 'text-white', 'shadow-sm');
+        els.tabJoinBtn.classList.remove('text-choco/70');
+        els.tabCreateBtn.classList.remove('bg-pinkDeep', 'text-white', 'shadow-sm');
+        els.tabCreateBtn.classList.add('text-choco/70');
+        els.createFormCard.classList.add('hidden');
+        els.joinRoomCard.classList.remove('hidden');
+        els.joinCodeInput.focus();
+      } else {
+        els.tabCreateBtn.classList.add('bg-pinkDeep', 'text-white', 'shadow-sm');
+        els.tabCreateBtn.classList.remove('text-choco/70');
+        els.tabJoinBtn.classList.remove('bg-pinkDeep', 'text-white', 'shadow-sm');
+        els.tabJoinBtn.classList.add('text-choco/70');
+        els.joinRoomCard.classList.add('hidden');
+        els.createFormCard.classList.remove('hidden');
+      }
+    }
+
+    function animateValue({ from, to, duration, onUpdate }) {
+      return new Promise((resolve) => {
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          // easeInOutCubic
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          onUpdate(from + (to - from) * eased);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // =========================================================================
+    // 4. 실시간 방 구독 (Firestore & 인메모리 체험 모드 공용)
+    // =========================================================================
+    function subscribeToRoom(roomId, mode) {
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+
+      state.currentRoomId = roomId;
+
+      // 인메모리 체험 모드일 때 처리
+      if (state.isLocalMode || localRooms.has(roomId)) {
+        const localData = localRooms.get(roomId);
+        if (!localData) {
+          state.roomData = null;
+          if (mode === 'play') showView('not-found');
+          return;
+        }
+        state.roomData = localData;
+        if (mode === 'play') {
+          showView('play');
+          renderPlayScreen();
+        } else {
+          renderDashboard();
+        }
+        return;
+      }
+
+      if (!currentUser || !db) {
+        if (mode === 'play') showView('not-found');
+        return;
+      }
+
+      const roomRef = getRoomDocRef(roomId);
+
+      unsubscribeRoom = onSnapshot(
+        roomRef,
+        (docSnap) => {
+          if (!docSnap.exists()) {
+            state.roomData = null;
+            if (mode === 'play') showView('not-found');
+            return;
+          }
+          state.roomData = docSnap.data();
+          if (mode === 'play') {
+            showView('play');
+            renderPlayScreen();
+          } else {
+            renderDashboard();
+          }
+        },
+        (error) => {
+          console.error('Firestore onSnapshot error:', error);
+          showToast('실시간 데이터를 불러오는 중 오류가 발생했어요.', 'error');
+          if (mode === 'play') showView('not-found');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 5. 설정 화면 (선물 추가 / 생성 / 대시보드 렌더링)
+    // =========================================================================
+    function renderSetupGiftList() {
+      const count = state.setupGifts.length;
+      els.giftCountBadge.textContent = `${count}개`;
+      els.clearAllGiftsBtn.classList.toggle('hidden', count === 0);
+
+      if (count === 0) {
+        els.setupGiftList.innerHTML = '<p class="text-sm text-choco/45 w-full text-center py-2">아직 추가된 선물이 없어요. 위에서 선물을 추가해 보세요!</p>';
+        return;
+      }
+
+      els.setupGiftList.innerHTML = state.setupGifts.map((gift, idx) => `
+        <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-pinkSoft shadow-xs text-sm font-medium text-choco">
+          <span>🎁</span>
+          <span>${escapeHtml(gift)}</span>
+          <button
+            type="button"
+            data-remove-idx="${idx}"
+            aria-label="삭제"
+            class="w-5 h-5 rounded-full bg-pinkSoft/70 hover:bg-pinkDeep hover:text-white text-pinkDeep text-xs flex items-center justify-center transition"
+          >×</button>
+        </span>
+      `).join('');
+    }
+
+    function addSingleGift() {
+      const val = els.singleGiftInput.value.trim();
+      if (!val) return;
+      if (state.setupGifts.length >= 40) {
+        showToast('선물은 최대 40개까지 넣을 수 있어요!', 'error');
+        return;
+      }
+      state.setupGifts.push(val);
+      els.singleGiftInput.value = '';
+      renderSetupGiftList();
+      els.singleGiftInput.focus();
+    }
+
+    function addBulkGifts() {
+      const lines = els.bulkGiftTextarea.value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('추가할 선물 내용을 입력해 주세요.', 'info');
+        return;
+      }
+
+      const remaining = 40 - state.setupGifts.length;
+      if (remaining <= 0) {
+        showToast('선물은 최대 40개까지 넣을 수 있어요!', 'error');
+        return;
+      }
+
+      const toAdd = lines.slice(0, remaining);
+      state.setupGifts.push(...toAdd);
+      els.bulkGiftTextarea.value = '';
+      renderSetupGiftList();
+      showToast(`${toAdd.length}개의 선물을 추가했어요! 🎁`, 'success');
+    }
+
+    async function handleCreateRoom() {
+      // 텍스트 영역에 입력만 해두고 일괄 추가를 안 눌렀다면 자동으로 포함
+      const pendingBulk = els.bulkGiftTextarea.value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (pendingBulk.length > 0) {
+        const remainingSlots = 40 - state.setupGifts.length;
+        state.setupGifts.push(...pendingBulk.slice(0, Math.max(0, remainingSlots)));
+        els.bulkGiftTextarea.value = '';
+        renderSetupGiftList();
+      }
+
+      if (state.setupGifts.length === 0) {
+        showToast('최소 1개 이상의 선물을 넣어주세요! 🎁', 'error');
+        return;
+      }
+
+      const title = els.roomTitleInput.value.trim() || '2027 새해 선물 뽑기 🎁';
+      const roomId = generateRoomId();
+
+      // 기계 안에 캡슐들이 자연스럽게 쌓이도록 좌표(x: 29~88%, y: 바닥부터 층층이) 생성
+      const gifts = state.setupGifts.map((name, idx) => {
+        const cols = 5;
+        const row = Math.floor(idx / cols);
+        const col = idx % cols;
+        // 배출구(왼쪽 23%)를 피해 29% ~ 88% 사이에 배치
+        const baseX = 30 + (col * 13.5) + (row % 2 === 1 ? 5 : 0);
+        const jitterX = (Math.random() - 0.5) * 6;
+        const x = Math.min(89, Math.max(29, baseX + jitterX));
+        const y = 20 + row * 38 + Math.random() * 10; // bottom 기준 px
+        const rotation = Math.floor((Math.random() - 0.5) * 32);
+
+        return {
+          id: `g_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          name,
+          styleIdx: idx % CAPSULE_STYLES.length,
+          x: Number(x.toFixed(1)),
+          y: Number(Math.min(185, y).toFixed(1)),
+          rotation,
+          claimed: false,
+          claimedBy: null,
+          claimedAt: null,
+        };
+      });
+
+      const roomPayload = {
+        roomId,
+        title,
+        createdBy: currentUser?.uid || 'local-host',
+        createdAt: Date.now(),
+        gifts,
+      };
+
+      els.createRoomBtn.disabled = true;
+      els.createRoomBtn.innerHTML = '<span>⏳</span> 뽑기방 생성 중...';
+
+      let savedToCloud = false;
+      let cloudErrorCode = '';
+
+      if (db && currentUser && !state.isLocalMode) {
+        try {
+          const roomRef = getRoomDocRef(roomId);
+          await setDoc(roomRef, {
+            ...roomPayload,
+            createdAt: serverTimestamp(),
+          });
+          savedToCloud = true;
+        } catch (err) {
+          console.warn('Cloud save unavailable, switching to local mode:', err?.code || err?.message);
+          cloudErrorCode = err?.code || 'unknown';
+        }
+      }
+
+      try {
+        if (!savedToCloud) {
+          // 공유된 앱 뷰어 등 서버 쓰기가 제한된 환경에서는 인메모리 체험 모드로 자동 전환
+          state.isLocalMode = true;
+          localRooms.set(roomId, roomPayload);
+          els.localModeNotice.classList.remove('hidden');
+          if (cloudErrorCode) {
+            els.localModeNoticeText.innerHTML = `현재 공유/미리보기 환경에서는 실시간 서버 저장이 제한되어(${escapeHtml(cloudErrorCode)}) <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. 바로 아래 버튼으로 뽑기를 즐겨보세요!`;
+          }
+          showToast('체험 모드로 뽑기방이 생성되었어요! 🎮', 'info');
+        } else {
+          state.isLocalMode = false;
+          els.localModeNotice.classList.add('hidden');
+          showToast('2027 새해 선물 뽑기방이 생성되었어요! 🎉', 'success');
+        }
+
+        // 대시보드 표시 및 실시간 구독 시작
+        els.dashRoomCode.textContent = roomId;
+        els.shareLinkInput.value = getShareUrl(roomId);
+        if (isPreviewEnvironment()) {
+          els.previewEnvNotice.classList.remove('hidden');
+        } else {
+          els.previewEnvNotice.classList.add('hidden');
+        }
+
+        els.homeModeTabs.classList.add('hidden');
+        els.joinRoomCard.classList.add('hidden');
+        els.createFormCard.classList.add('hidden');
+        els.createdDashboard.classList.remove('hidden');
+        subscribeToRoom(roomId, 'dashboard');
+      } finally {
+        els.createRoomBtn.disabled = false;
+        els.createRoomBtn.innerHTML = '<span>🎀</span> 뽑기 생성하기';
+      }
+    }
+
+    function renderDashboard() {
+      if (!state.roomData) return;
+      const gifts = state.roomData.gifts || [];
+      const remaining = gifts.filter(g => !g.claimed);
+      const claimed = gifts
+        .filter(g => g.claimed)
+        .sort((a, b) => (b.claimedAt || 0) - (a.claimedAt || 0));
+
+      els.dashRemainingBadge.textContent = `남은 선물 ${remaining.length}개`;
+      els.dashClaimedBadge.textContent = `뽑힘 ${claimed.length}개`;
+
+      if (claimed.length === 0) {
+        els.dashClaimedList.innerHTML = '<li class="text-choco/45 text-center py-4">아직 뽑힌 선물이 없어요.</li>';
+      } else {
+        els.dashClaimedList.innerHTML = claimed.map(g => `
+          <li class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-pinkSoft/70">
+            <div class="min-w-0">
+              <span class="font-bold text-choco truncate block">${escapeHtml(g.name)}</span>
+              <span class="text-xs text-choco/60">👤 ${escapeHtml(g.claimedBy || '익명')}</span>
+            </div>
+            <span class="text-xs text-pinkDeep font-medium shrink-0">${formatTime(g.claimedAt)}</span>
+          </li>
+        `).join('');
+      }
+
+      if (remaining.length === 0) {
+        els.dashRemainingList.innerHTML = '<li class="text-choco/45 text-center py-4">모든 선물이 뽑혔어요! 🎉</li>';
+      } else {
+        els.dashRemainingList.innerHTML = remaining.map(g => `
+          <li class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-mint">
+            <span>🎁</span>
+            <span class="text-choco font-medium truncate">${escapeHtml(g.name)}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 6. 인형 뽑기 플레이 화면 렌더링 & 크레인 로직
+    // =========================================================================
+    function createCapsuleMarkup(gift) {
+      const style = CAPSULE_STYLES[(gift.styleIdx || 0) % CAPSULE_STYLES.length];
+      return `
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-white shadow-md flex flex-col relative select-none">
+          <div class="h-1/2 w-full bg-gradient-to-b ${style.top} flex items-center justify-center relative">
+            <div class="w-3 h-1.5 bg-white/50 rounded-full absolute top-1 left-2 -rotate-12"></div>
+          </div>
+          <div class="h-1/2 w-full ${style.bottom} border-t-2 ${style.ring} flex items-center justify-center">
+            <span class="text-base sm:text-lg leading-none -mt-3 drop-shadow-xs">${style.icon}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlayScreen() {
+      if (!state.roomData) return;
+      const gifts = state.roomData.gifts || [];
+      const remaining = gifts.filter(g => !g.claimed);
+      const claimed = gifts
+        .filter(g => g.claimed)
+        .sort((a, b) => (b.claimedAt || 0) - (a.claimedAt || 0));
+
+      els.playRoomTitle.textContent = state.roomData.title || '2027 새해 선물 뽑기';
+      els.playRemainingPill.textContent = `남은 선물: ${remaining.length} / ${gifts.length}`;
+      els.returnAdminBtn.classList.toggle('hidden', !state.isAdminPreview);
+
+      // 캡슐 렌더링 (뽑기 애니메이션 중에는 현재 잡힌 캡슐이 중복 보이지 않도록 유지)
+      if (!state.isGrabbing) {
+        els.capsulesLayer.innerHTML = remaining.map((g, idx) => `
+          <div
+            data-gift-id="${escapeHtml(g.id)}"
+            class="capsule-item absolute -translate-x-1/2"
+            style="left: ${g.x}%; bottom: ${g.y}px; transform: translateX(-50%) rotate(${g.rotation || 0}deg); animation-delay: ${Math.min(idx * 30, 350)}ms;"
+          >
+            ${createCapsuleMarkup(g)}
+          </div>
+        `).join('');
+      }
+
+      // 모든 선물 소진 여부
+      const isSoldOut = remaining.length === 0;
+      els.soldOutOverlay.classList.toggle('hidden', !isSoldOut || state.isGrabbing);
+      els.btnGrab.disabled = isSoldOut || state.isGrabbing;
+
+      // 최근 당첨 소식
+      if (claimed.length === 0) {
+        els.playRecentList.innerHTML = '<li class="text-choco/45 text-center py-2">첫 번째 행운의 주인공이 되어보세요!</li>';
+      } else {
+        els.playRecentList.innerHTML = claimed.slice(0, 10).map(g => `
+          <li class="flex items-center justify-between gap-2 bg-cream/70 px-3 py-1.5 rounded-xl border border-creamDark">
+            <span class="truncate">
+              <strong class="text-pinkDeep">${escapeHtml(g.claimedBy || '익명')}</strong>님이
+              <strong class="text-choco">${escapeHtml(g.name)}</strong> 당첨! 🎉
+            </span>
+            <span class="text-[11px] text-choco/50 shrink-0">${formatTime(g.claimedAt)}</span>
+          </li>
+        `).join('');
+      }
+    }
+
+    function updateCraneLoop() {
+      if (!state.isGrabbing && state.moveDir !== 0) {
+        state.craneX = Math.min(89, Math.max(26, state.craneX + state.moveDir * 0.85));
+        els.craneCarriage.style.left = `${state.craneX}%`;
+      }
+      requestAnimationFrame(updateCraneLoop);
+    }
+
+    async function handleGrab() {
+      if (state.isGrabbing || !state.roomData) return;
+      if (!state.isLocalMode && (!currentUser || !db)) return;
+
+      const availableBefore = (state.roomData.gifts || []).filter(g => !g.claimed);
+      if (availableBefore.length === 0) {
+        showToast('모든 선물이 소진되었어요! 🌅', 'info');
+        return;
+      }
+
+      state.isGrabbing = true;
+      state.moveDir = 0;
+      els.btnGrab.disabled = true;
+
+      const nickname = els.playerNicknameInput.value.trim() || '익명';
+      const currentX = state.craneX;
+
+      // 현재 집게 위치와 가장 가까운 선물 찾기 (애니메이션 목표용)
+      const visualTarget = availableBefore.reduce((closest, g) =>
+        Math.abs(g.x - currentX) < Math.abs(closest.x - currentX) ? g : closest
+      , availableBefore[0]);
+
+      const stageHeight = els.clawStage.clientHeight || 340;
+      const targetCableHeight = Math.max(70, Math.min(stageHeight - 105, stageHeight - visualTarget.y - 95));
+
+      try {
+        // 1단계: 집게를 벌리고 아래로 내리기
+        els.clawHead.classList.remove('claw-closed');
+        els.clawHead.classList.add('claw-open');
+
+        await animateValue({
+          from: 28,
+          to: targetCableHeight,
+          duration: 620,
+          onUpdate: (val) => { els.craneCable.style.height = `${val}px`; }
+        });
+
+        // 2단계: 집게 오므리기 + 선물 확보 (클라우드 트랜잭션 또는 인메모리 처리)
+        els.clawHead.classList.remove('claw-open');
+        els.clawHead.classList.add('claw-closed');
+
+        let claimedGift = null;
+
+        if (state.isLocalMode || localRooms.has(state.currentRoomId)) {
+          const localRoom = localRooms.get(state.currentRoomId);
+          if (localRoom) {
+            const unclaimed = (localRoom.gifts || []).filter(g => !g.claimed);
+            if (unclaimed.length > 0) {
+              const chosen = unclaimed.reduce((closest, g) =>
+                Math.abs(g.x - currentX) < Math.abs(closest.x - currentX) ? g : closest
+              , unclaimed[0]);
+              const idx = localRoom.gifts.findIndex(g => g.id === chosen.id);
+              localRoom.gifts[idx] = {
+                ...localRoom.gifts[idx],
+                claimed: true,
+                claimedBy: nickname,
+                claimedAt: Date.now(),
+              };
+              claimedGift = localRoom.gifts[idx];
+              state.roomData = localRoom;
+            }
+          }
+        } else {
+          const roomRef = getRoomDocRef(state.currentRoomId);
+          claimedGift = await runTransaction(db, async (transaction) => {
+            const snap = await transaction.get(roomRef);
+            if (!snap.exists()) throw new Error('ROOM_NOT_FOUND');
+
+            const data = snap.data();
+            const gifts = [...(data.gifts || [])];
+            const unclaimed = gifts.filter(g => !g.claimed);
+
+            if (unclaimed.length === 0) return null;
+
+            const chosen = unclaimed.reduce((closest, g) =>
+              Math.abs(g.x - currentX) < Math.abs(closest.x - currentX) ? g : closest
+            , unclaimed[0]);
+
+            const idx = gifts.findIndex(g => g.id === chosen.id);
+            gifts[idx] = {
+              ...gifts[idx],
+              claimed: true,
+              claimedBy: nickname,
+              claimedAt: Date.now(),
+            };
+
+            transaction.update(roomRef, { gifts });
+            return gifts[idx];
+          });
+        }
+
+        if (!claimedGift) {
+          // 방금 전 다른 사람이 마지막 선물을 뽑은 경우
+          els.clawHead.classList.remove('claw-closed');
+          els.clawHead.classList.add('claw-open');
+          await animateValue({
+            from: targetCableHeight,
+            to: 28,
+            duration: 500,
+            onUpdate: (val) => { els.craneCable.style.height = `${val}px`; }
+          });
+          showToast('아쉽지만 방금 모든 선물이 뽑혔어요! 🌅', 'info');
+          return;
+        }
+
+        // 바닥에서 해당 캡슐 숨기고 집게 슬롯에 부착
+        const targetEl = els.capsulesLayer.querySelector(`[data-gift-id="${CSS.escape(claimedGift.id)}"]`);
+        if (targetEl) targetEl.style.opacity = '0';
+        els.grabbedCapsuleSlot.innerHTML = createCapsuleMarkup(claimedGift);
+
+        // 3단계: 캡슐을 들고 위로 끌어올리기
+        await animateValue({
+          from: targetCableHeight,
+          to: 28,
+          duration: 680,
+          onUpdate: (val) => { els.craneCable.style.height = `${val}px`; }
+        });
+
+        // 4단계: 왼쪽 선물 출구(13%)로 이동
+        const startX = state.craneX;
+        await animateValue({
+          from: startX,
+          to: 13,
+          duration: Math.max(400, Math.abs(startX - 13) * 11),
+          onUpdate: (val) => {
+            state.craneX = val;
+            els.craneCarriage.style.left = `${val}%`;
+          }
+        });
+
+        // 5단계: 집게 벌려 캡슐 배출구로 떨어뜨리기
+        els.clawHead.classList.remove('claw-closed');
+        els.clawHead.classList.add('claw-open');
+
+        const droppedEl = els.grabbedCapsuleSlot.firstElementChild;
+        if (droppedEl) {
+          droppedEl.style.transition = 'transform 0.42s cubic-bezier(0.55, 0.06, 0.68, 0.19), opacity 0.42s ease';
+          droppedEl.style.transform = 'translateY(170px) scale(0.75)';
+          droppedEl.style.opacity = '0';
+          await new Promise(r => setTimeout(r, 430));
+        }
+        els.grabbedCapsuleSlot.innerHTML = '';
+
+        // 6단계: 축하 모달 & 컨페티 표시
+        showWinModal(claimedGift);
+        launchConfetti();
+
+        // 7단계: 크레인 중앙 복귀
+        await animateValue({
+          from: 13,
+          to: 55,
+          duration: 500,
+          onUpdate: (val) => {
+            state.craneX = val;
+            els.craneCarriage.style.left = `${val}%`;
+          }
+        });
+      } catch (err) {
+        console.error('Grab error:', err);
+        els.grabbedCapsuleSlot.innerHTML = '';
+        els.craneCable.style.height = '28px';
+        els.clawHead.classList.remove('claw-closed');
+        els.clawHead.classList.add('claw-open');
+        showToast('뽑기 처리 중 문제가 발생했어요. 다시 시도해 주세요!', 'error');
+      } finally {
+        state.isGrabbing = false;
+        renderPlayScreen();
+        if (state.isAdminPreview) renderDashboard();
+      }
+    }
+
+    function showWinModal(gift) {
+      els.winModalWinner.textContent = `${gift.claimedBy || '익명'}님의 2027 새해 선물!`;
+      els.winModalGiftName.textContent = gift.name;
+      els.winModal.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. 당첨 축하 컨페티 효과
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = els.confettiCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#FF85AC', '#F7C948', '#86DCC9', '#9DD9F3', '#FFB5CC', '#A78BFA'];
+      const particles = Array.from({ length: 90 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+        y: canvas.height / 2 - 40,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -12 - 4,
+        size: Math.random() * 7 + 5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 12,
+        life: 1,
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rot += p.vRot;
+          p.life -= 0.014;
+
+          if (p.life > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        }
+
+        if (alive) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    // =========================================================================
+    // 8. 이벤트 바인딩
+    // =========================================================================
+    function bindEvents() {
+      // 홈 탭 전환
+      els.tabCreateBtn.addEventListener('click', () => switchHomeTab('create'));
+      els.tabJoinBtn.addEventListener('click', () => switchHomeTab('join'));
+
+      // 방 코드로 입장
+      const joinRoomByCode = () => {
+        const code = els.joinCodeInput.value.trim().toUpperCase();
+        if (code.length < 4) {
+          showToast('올바른 6자리 방 코드를 입력해 주세요!', 'error');
+          return;
+        }
+        state.isAdminPreview = false;
+        showView('loading');
+        subscribeToRoom(code, 'play');
+      };
+      els.joinRoomSubmitBtn.addEventListener('click', joinRoomByCode);
+      els.joinCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') joinRoomByCode();
+      });
+
+      // 선물 설정 이벤트
+      els.addSingleGiftBtn.addEventListener('click', addSingleGift);
+      els.singleGiftInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addSingleGift();
+        }
+      });
+
+      els.addBulkGiftsBtn.addEventListener('click', addBulkGifts);
+
+      els.loadSampleBtn.addEventListener('click', () => {
+        const remaining = 40 - state.setupGifts.length;
+        if (remaining <= 0) {
+          showToast('이미 선물이 가득 찼어요!', 'info');
+          return;
+        }
+        state.setupGifts.push(...SAMPLE_GIFTS.slice(0, remaining));
+        renderSetupGiftList();
+        showToast('예시 선물 8개를 채웠어요! ✨', 'success');
+      });
+
+      els.clearAllGiftsBtn.addEventListener('click', () => {
+        state.setupGifts = [];
+        renderSetupGiftList();
+      });
+
+      els.setupGiftList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-remove-idx'));
+        if (!Number.isNaN(idx)) {
+          state.setupGifts.splice(idx, 1);
+          renderSetupGiftList();
+        }
+      });
+
+      // 방 생성
+      els.createRoomBtn.addEventListener('click', handleCreateRoom);
+
+      // 대시보드 액션
+      els.copyCodeBtn.addEventListener('click', () => {
+        if (state.currentRoomId) {
+          copyTextToClipboard(state.currentRoomId, `방 코드(${state.currentRoomId})가 복사되었어요! 🔑`);
+        }
+      });
+
+      els.copyLinkBtn.addEventListener('click', () => {
+        if (els.shareLinkInput.value) {
+          copyTextToClipboard(els.shareLinkInput.value, '공유 링크가 복사되었어요! 🔗');
+        }
+      });
+
+      els.goPlayBtn.addEventListener('click', () => {
+        if (!state.currentRoomId) return;
+        state.isAdminPreview = true;
+        state.craneX = 55;
+        els.craneCarriage.style.left = '55%';
+        subscribeToRoom(state.currentRoomId, 'play');
+      });
+
+      els.createAnotherBtn.addEventListener('click', () => {
+        if (unsubscribeRoom) {
+          unsubscribeRoom();
+          unsubscribeRoom = null;
+        }
+        state.currentRoomId = null;
+        state.roomData = null;
+        state.isAdminPreview = false;
+        state.setupGifts = [];
+        renderSetupGiftList();
+        els.createdDashboard.classList.add('hidden');
+        els.homeModeTabs.classList.remove('hidden');
+        switchHomeTab('create');
+      });
+
+      // 플레이 화면 헤더 액션
+      els.returnAdminBtn.addEventListener('click', () => {
+        if (!state.currentRoomId) return;
+        showView('setup');
+        els.homeModeTabs.classList.add('hidden');
+        els.joinRoomCard.classList.add('hidden');
+        els.createFormCard.classList.add('hidden');
+        els.createdDashboard.classList.remove('hidden');
+        subscribeToRoom(state.currentRoomId, 'dashboard');
+      });
+
+      els.playCopyLinkBtn.addEventListener('click', () => {
+        if (state.currentRoomId) {
+          copyTextToClipboard(getShareUrl(state.currentRoomId), '공유 링크가 복사되었어요! 🔗');
+        }
+      });
+
+      const goHome = () => {
+        if (unsubscribeRoom) {
+          unsubscribeRoom();
+          unsubscribeRoom = null;
+        }
+        state.currentRoomId = null;
+        state.roomData = null;
+        state.isAdminPreview = false;
+        els.createdDashboard.classList.add('hidden');
+        els.homeModeTabs.classList.remove('hidden');
+        switchHomeTab('create');
+        renderSetupGiftList();
+        showView('setup');
+      };
+
+      els.backToSetupBtn.addEventListener('click', goHome);
+      els.notFoundHomeBtn.addEventListener('click', goHome);
+
+      // 좌/우 버튼 홀드 제어 (마우스 + 터치)
+      const bindHoldButton = (btn, dir) => {
+        const start = (e) => {
+          e.preventDefault();
+          state.moveDir = dir;
+          btn.classList.add('is-pressed');
+        };
+        const stop = () => {
+          if (state.moveDir === dir) state.moveDir = 0;
+          btn.classList.remove('is-pressed');
+        };
+        btn.addEventListener('mousedown', start);
+        btn.addEventListener('touchstart', start, { passive: false });
+        window.addEventListener('mouseup', stop);
+        window.addEventListener('touchend', stop);
+        btn.addEventListener('mouseleave', stop);
+        btn.addEventListener('touchcancel', stop);
+      };
+
+      bindHoldButton(els.btnLeft, -1);
+      bindHoldButton(els.btnRight, 1);
+
+      // 뽑기 버튼
+      els.btnGrab.addEventListener('click', handleGrab);
+
+      // 키보드 조작 (플레이 화면에서만 활성)
+      window.addEventListener('keydown', (e) => {
+        if (els.playView.classList.contains('hidden')) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (!els.winModal.classList.contains('hidden')) return;
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          state.moveDir = -1;
+          els.btnLeft.classList.add('is-pressed');
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          state.moveDir = 1;
+          els.btnRight.classList.add('is-pressed');
+        } else if (e.key === ' ' || e.code === 'Space') {
+          e.preventDefault();
+          handleGrab();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft') {
+          if (state.moveDir === -1) state.moveDir = 0;
+          els.btnLeft.classList.remove('is-pressed');
+        } else if (e.key === 'ArrowRight') {
+          if (state.moveDir === 1) state.moveDir = 0;
+          els.btnRight.classList.remove('is-pressed');
+        }
+      });
+
+      // 당첨 모달 닫기
+      els.closeWinModalBtn.addEventListener('click', () => {
+        els.winModal.classList.add('hidden');
+      });
+    }
+
+    // =========================================================================
+    // 9. 앱 초기화
+    // =========================================================================
+    async function initApp() {
+      bindEvents();
+      requestAnimationFrame(updateCraneLoop);
+
+      // 공유된 앱 뷰어 등 클라우드 설정이 제공되지 않는 환경에서는 오류 없이 체험 모드로 바로 시작
+      if (!firebaseConfig) {
+        state.isLocalMode = true;
+        renderSetupGiftList();
+        showView('setup');
+        return;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // 인증 완료 후에만 Firestore 접근 (커스텀 토큰 실패 시 익명 로그인으로 안전하게 폴백)
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            console.warn('Custom token sign-in failed, falling back to anonymous auth:', tokenErr);
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        // URL 파라미터(?room=ID) 또는 해시(#room=ID) 확인
+        const roomId = getRoomIdFromUrl();
+
+        if (roomId) {
+          subscribeToRoom(roomId, 'play');
+        } else {
+          renderSetupGiftList();
+          showView('setup');
+        }
+      } catch (err) {
+        console.warn('Cloud init skipped, using local mode:', err?.message);
+        // 서버 초기화가 막힌 공유 환경에서도 앱을 바로 사용할 수 있도록 체험 모드로 전환
+        state.isLocalMode = true;
+        renderSetupGiftList();
+        showView('setup');
+      }
+    }
+
+    window.addEventListener('load', initApp);
+  </script>
+</body>
+</html>
