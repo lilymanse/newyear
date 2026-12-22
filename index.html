@@ -196,6 +196,11 @@
         <p class="text-sm sm:text-base text-choco/75">
           선물을 담아 공유하거나 방 코드로 입장하세요! 한 번 뽑힌 선물은 실시간으로 사라져요.
         </p>
+        <!-- 배포 환경에서 Firebase 설정 누락 시 안내 배너 -->
+        <div id="config-warning-banner" class="hidden max-w-lg mx-auto mt-2 bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-amber-900 text-left leading-relaxed">
+          ⚠️ <strong>Firebase 설정이 연결되지 않아 체험 모드로 실행 중입니다.</strong><br/>
+          다른 기기에서 링크나 방 코드로 입장하려면 <code class="bg-amber-100 px-1 rounded">index.html</code>의 <code class="bg-amber-100 px-1 rounded">customFirebaseConfig</code>에 본인의 Firebase 설정을 붙여넣어 주세요!
+        </div>
       </header>
 
       <!-- 홈 모드 전환 탭 (새 뽑기 만들기 / 방 코드로 입장하기) -->
@@ -380,13 +385,13 @@
             <!-- 미리보기 환경 안내 문구 (임시 미리보기 환경일 때만 자동 표시) -->
             <div id="preview-env-notice" class="hidden bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-amber-900 flex items-start gap-2 leading-relaxed">
               <span class="text-base shrink-0">💡</span>
-              <span>미리보기 화면에서는 복사한 링크가 새 탭에서 열리지 않아요. 아래 <strong>[🎮 뽑기 화면 바로 테스트하기]</strong>를 이용하거나, GitHub Pages 등에 올린 뒤 링크를 공유해 주세요!</span>
+              <span>미리보기 화면에서는 복사한 링크가 새 탭에서 열리지 않아요. 아래 <strong>[🎮 뽑기 화면 바로 테스트하기]</strong>를 이용하거나, Netlify/GitHub Pages 등에 올린 뒤 링크를 공유해 주세요!</span>
             </div>
 
             <!-- 서버 쓰기 제한 시 체험 모드 안내 배너 -->
             <div id="local-mode-notice" class="hidden bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-rose-900 flex items-start gap-2 leading-relaxed">
               <span class="text-base shrink-0">ℹ️</span>
-              <span id="local-mode-notice-text">현재 공유/미리보기 환경에서는 실시간 서버 저장이 제한되어 <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. 여러 기기에서 실시간으로 함께 뽑으려면 무료 호스팅(Netlify 등)에 배포해 주세요!</span>
+              <span id="local-mode-notice-text">현재 환경에서는 실시간 서버 저장이 제한되어 <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. Firestore 규칙(테스트 모드) 또는 Firebase 설정을 확인해 주세요!</span>
             </div>
           </div>
 
@@ -569,7 +574,7 @@
             <div class="text-5xl mb-3 animate-bounce">🌅</div>
             <h3 class="font-jua text-2xl sm:text-3xl text-choco">모든 선물이 뽑혔어요!</h3>
             <p class="font-jua text-lg text-pinkDeep mt-1">새해 복 많이 받으세요 🧧</p>
-            <p class="text-xs sm:text-sm text-choco/65 mt-3">상단의 '새 뽑기 만들기'로 새로운 뽑기를 열 수 있어요.</p>
+            <p class="text-xs sm:text-sm text-choco/65 mt-3">상단의 '홈으로'에서 새로운 뽑기를 열 수 있어요.</p>
           </div>
 
           <!-- 유리창 반사광 -->
@@ -628,7 +633,7 @@
     <section id="not-found-view" class="hidden flex-1 flex flex-col items-center justify-center text-center py-16 space-y-4">
       <div class="text-6xl">🧐</div>
       <h2 class="font-jua text-2xl sm:text-3xl text-choco">뽑기방을 찾을 수 없어요</h2>
-      <p class="text-sm text-choco/70">링크가 잘못되었거나 삭제된 방일 수 있어요.</p>
+      <p id="not-found-desc" class="text-sm text-choco/70 max-w-sm">링크가 잘못되었거나 삭제된 방일 수 있어요.</p>
       <button id="not-found-home-btn" type="button" class="arcade-btn btn-primary px-6 py-3 rounded-2xl text-white font-jua text-lg">
         새 뽑기 만들기
       </button>
@@ -668,18 +673,18 @@
     // 1. Firebase 초기화 및 인증 설정
     // =========================================================================
     // [단독 배포용 안내]
-    // GitHub Pages, Netlify 등에 이 HTML 파일을 직접 배포할 때는
+    // Netlify, GitHub Pages 등에 이 HTML 파일을 직접 배포할 때는
     // 아래 customFirebaseConfig의 null을 지우고 본인의 Firebase 웹 앱 설정 객체를 붙여넣으세요.
     const customFirebaseConfig = null;
     /*
     const customFirebaseConfig = {
-  apiKey: "AIzaSyBcdLQEw9gulorifIX0y-dk3hFVYHPk2iY",
-  authDomain: "newyear-243b9.firebaseapp.com",
-  projectId: "newyear-243b9",
-  storageBucket: "newyear-243b9.firebasestorage.app",
-  messagingSenderId: "420025935704",
-  appId: "1:420025935704:web:4e576767126f470a56e72d"
-};
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
     */
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'new-year-claw-2027';
@@ -735,6 +740,8 @@
       setupView: document.getElementById('setup-view'),
       playView: document.getElementById('play-view'),
       notFoundView: document.getElementById('not-found-view'),
+      notFoundDesc: document.getElementById('not-found-desc'),
+      configWarningBanner: document.getElementById('config-warning-banner'),
 
       // 홈 모드 전환 & 방 코드 입장
       homeModeTabs: document.getElementById('home-mode-tabs'),
@@ -957,7 +964,6 @@
         const start = performance.now();
         function step(now) {
           const t = Math.min(1, (now - start) / duration);
-          // easeInOutCubic
           const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
           onUpdate(from + (to - from) * eased);
           if (t < 1) {
@@ -986,7 +992,10 @@
         const localData = localRooms.get(roomId);
         if (!localData) {
           state.roomData = null;
-          if (mode === 'play') showView('not-found');
+          if (mode === 'play') {
+            els.notFoundDesc.textContent = '현재 체험 모드(서버 미연결) 상태여서 다른 기기나 새 탭에서 만든 방을 불러올 수 없어요. index.html의 Firebase 설정을 확인해 주세요.';
+            showView('not-found');
+          }
           return;
         }
         state.roomData = localData;
@@ -999,8 +1008,11 @@
         return;
       }
 
-      if (!currentUser || !db) {
-        if (mode === 'play') showView('not-found');
+      if (!db) {
+        if (mode === 'play') {
+          els.notFoundDesc.textContent = '실시간 데이터베이스에 연결되지 않았어요. Firebase 설정을 확인해 주세요.';
+          showView('not-found');
+        }
         return;
       }
 
@@ -1011,7 +1023,10 @@
         (docSnap) => {
           if (!docSnap.exists()) {
             state.roomData = null;
-            if (mode === 'play') showView('not-found');
+            if (mode === 'play') {
+              els.notFoundDesc.textContent = `방 코드(${roomId})에 해당하는 뽑기방이 없어요. 코드를 다시 확인해 주세요.`;
+              showView('not-found');
+            }
             return;
           }
           state.roomData = docSnap.data();
@@ -1024,8 +1039,11 @@
         },
         (error) => {
           console.error('Firestore onSnapshot error:', error);
-          showToast('실시간 데이터를 불러오는 중 오류가 발생했어요.', 'error');
-          if (mode === 'play') showView('not-found');
+          showToast(`서버 읽기 오류(${error?.code || 'unknown'}): Firestore 규칙을 확인해 주세요.`, 'error');
+          if (mode === 'play') {
+            els.notFoundDesc.textContent = `서버에서 방 정보를 불러오지 못했어요 (${error?.code || 'unknown'}). Firebase 콘솔에서 Firestore '테스트 모드' 규칙을 확인해 주세요.`;
+            showView('not-found');
+          }
         }
       );
     }
@@ -1117,11 +1135,10 @@
         const cols = 5;
         const row = Math.floor(idx / cols);
         const col = idx % cols;
-        // 배출구(왼쪽 23%)를 피해 29% ~ 88% 사이에 배치
         const baseX = 30 + (col * 13.5) + (row % 2 === 1 ? 5 : 0);
         const jitterX = (Math.random() - 0.5) * 6;
         const x = Math.min(89, Math.max(29, baseX + jitterX));
-        const y = 20 + row * 38 + Math.random() * 10; // bottom 기준 px
+        const y = 20 + row * 38 + Math.random() * 10;
         const rotation = Math.floor((Math.random() - 0.5) * 32);
 
         return {
@@ -1140,7 +1157,7 @@
       const roomPayload = {
         roomId,
         title,
-        createdBy: currentUser?.uid || 'local-host',
+        createdBy: currentUser?.uid || 'public-host',
         createdAt: Date.now(),
         gifts,
       };
@@ -1151,7 +1168,7 @@
       let savedToCloud = false;
       let cloudErrorCode = '';
 
-      if (db && currentUser && !state.isLocalMode) {
+      if (db && !state.isLocalMode) {
         try {
           const roomRef = getRoomDocRef(roomId);
           await setDoc(roomRef, {
@@ -1167,12 +1184,11 @@
 
       try {
         if (!savedToCloud) {
-          // 공유된 앱 뷰어 등 서버 쓰기가 제한된 환경에서는 인메모리 체험 모드로 자동 전환
           state.isLocalMode = true;
           localRooms.set(roomId, roomPayload);
           els.localModeNotice.classList.remove('hidden');
           if (cloudErrorCode) {
-            els.localModeNoticeText.innerHTML = `현재 공유/미리보기 환경에서는 실시간 서버 저장이 제한되어(${escapeHtml(cloudErrorCode)}) <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. 바로 아래 버튼으로 뽑기를 즐겨보세요!`;
+            els.localModeNoticeText.innerHTML = `실시간 서버 저장이 차단되어(<strong>${escapeHtml(cloudErrorCode)}</strong>) <strong>현재 화면 전용 체험 모드</strong>로 열렸어요. Firebase 콘솔의 Firestore '테스트 모드' 규칙을 확인해 주세요!`;
           }
           showToast('체험 모드로 뽑기방이 생성되었어요! 🎮', 'info');
         } else {
@@ -1267,7 +1283,6 @@
       els.playRemainingPill.textContent = `남은 선물: ${remaining.length} / ${gifts.length}`;
       els.returnAdminBtn.classList.toggle('hidden', !state.isAdminPreview);
 
-      // 캡슐 렌더링 (뽑기 애니메이션 중에는 현재 잡힌 캡슐이 중복 보이지 않도록 유지)
       if (!state.isGrabbing) {
         els.capsulesLayer.innerHTML = remaining.map((g, idx) => `
           <div
@@ -1280,12 +1295,10 @@
         `).join('');
       }
 
-      // 모든 선물 소진 여부
       const isSoldOut = remaining.length === 0;
       els.soldOutOverlay.classList.toggle('hidden', !isSoldOut || state.isGrabbing);
       els.btnGrab.disabled = isSoldOut || state.isGrabbing;
 
-      // 최근 당첨 소식
       if (claimed.length === 0) {
         els.playRecentList.innerHTML = '<li class="text-choco/45 text-center py-2">첫 번째 행운의 주인공이 되어보세요!</li>';
       } else {
@@ -1311,7 +1324,7 @@
 
     async function handleGrab() {
       if (state.isGrabbing || !state.roomData) return;
-      if (!state.isLocalMode && (!currentUser || !db)) return;
+      if (!state.isLocalMode && !db) return;
 
       const availableBefore = (state.roomData.gifts || []).filter(g => !g.claimed);
       if (availableBefore.length === 0) {
@@ -1326,7 +1339,6 @@
       const nickname = els.playerNicknameInput.value.trim() || '익명';
       const currentX = state.craneX;
 
-      // 현재 집게 위치와 가장 가까운 선물 찾기 (애니메이션 목표용)
       const visualTarget = availableBefore.reduce((closest, g) =>
         Math.abs(g.x - currentX) < Math.abs(closest.x - currentX) ? g : closest
       , availableBefore[0]);
@@ -1401,7 +1413,6 @@
         }
 
         if (!claimedGift) {
-          // 방금 전 다른 사람이 마지막 선물을 뽑은 경우
           els.clawHead.classList.remove('claw-closed');
           els.clawHead.classList.add('claw-open');
           await animateValue({
@@ -1747,6 +1758,9 @@
       // 공유된 앱 뷰어 등 클라우드 설정이 제공되지 않는 환경에서는 오류 없이 체험 모드로 바로 시작
       if (!firebaseConfig) {
         state.isLocalMode = true;
+        if (!isPreviewEnvironment()) {
+          els.configWarningBanner.classList.remove('hidden');
+        }
         renderSetupGiftList();
         showView('setup');
         return;
@@ -1757,19 +1771,24 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        // 인증 완료 후에만 Firestore 접근 (커스텀 토큰 실패 시 익명 로그인으로 안전하게 폴백)
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          try {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } catch (tokenErr) {
-            console.warn('Custom token sign-in failed, falling back to anonymous auth:', tokenErr);
+        // 인증(익명 로그인) 시도: 실패하더라도 Firestore 테스트 모드에서는 정상 동작할 수 있으므로 계속 진행
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            try {
+              const cred = await signInWithCustomToken(auth, __initial_auth_token);
+              currentUser = cred.user;
+            } catch (tokenErr) {
+              console.warn('Custom token sign-in failed, falling back to anonymous auth:', tokenErr);
+              const cred = await signInAnonymously(auth);
+              currentUser = cred.user;
+            }
+          } else {
             const cred = await signInAnonymously(auth);
             currentUser = cred.user;
           }
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
+        } catch (authErr) {
+          console.warn('Auth skipped (continuing with Firestore):', authErr?.code || authErr?.message);
+          currentUser = null;
         }
 
         // URL 파라미터(?room=ID) 또는 해시(#room=ID) 확인
@@ -1783,8 +1802,10 @@
         }
       } catch (err) {
         console.warn('Cloud init skipped, using local mode:', err?.message);
-        // 서버 초기화가 막힌 공유 환경에서도 앱을 바로 사용할 수 있도록 체험 모드로 전환
         state.isLocalMode = true;
+        if (!isPreviewEnvironment()) {
+          els.configWarningBanner.classList.remove('hidden');
+        }
         renderSetupGiftList();
         showView('setup');
       }
